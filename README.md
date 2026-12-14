@@ -3,9 +3,8 @@
 
 ## About this project
 
-This is a small database for a house rental agency. It keeps track of the owners, the agents, the houses, the tenants, the leases and the rent payments.
 
-I made it for my DBMS project. I drew the ER diagram first. Then I built the tables in MySQL and wrote 15 queries to test it.
+This is a small database for a house rental agency. It maintains the records of the owner(s), agents, homes, tenants, leases and rents.
 
 ## Files
 
