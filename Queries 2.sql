@@ -1,10 +1,9 @@
 -- QUESTION WITH QUERIES 
 
--- Q7  find houses with rent above the average rent.
-SELECT house_id, type, rent_price FROM house
-WHERE rent_price > (SELECT AVG(rent_price) FROM house);
+-- Q6  find houses with rent above the average rent.
+SELECT house_id, type, rent_price FROM house WHERE rent_price > (SELECT AVG(rent_price) FROM house);
 
--- Q8 show all houses in a city with the owner name.
+-- Q7 Show all houses in a city with the owner name use a procedure and call method .
 
 DELIMITER //
 CREATE PROCEDURE get_houses_by_city(IN p_city VARCHAR(40))
@@ -18,7 +17,7 @@ END //
 DELIMITER ;
 CALL get_houses_by_city('Berlin');
 
--- Q9  create a view that shows house, owner and city. Then use it.
+-- Q8  create a view that shows house, owner and city. 
 CREATE VIEW v_house_details AS
 SELECT h.house_id, h.type, h.bedrooms, h.rent_price, o.name AS owner, a.city
 FROM house h
@@ -27,7 +26,8 @@ JOIN address a ON h.address_id = a.address_id;
 
 SELECT * FROM v_house_details WHERE city = 'Berlin';
 
--- Q10  create a view of active leases (leases with no end date).
+
+-- Q9  create a view of active leases (leases with no end date).
 
 CREATE VIEW v_active_leases AS
 SELECT l.lease_id, t.name AS tenant, l.house_id, l.monthly_rent, l.start_date
@@ -38,13 +38,17 @@ WHERE l.end_date IS NULL;
 SELECT * FROM v_active_leases;
 
 
--- Q11Create an index on city and check it with EXPLAIN.
+-- Q10Create an index on city and check it with EXPLAIN.
 
 CREATE INDEX idx_address_city ON address(city);
-    
+
+-- To view the index :
+SHOW INDEX FROM address;
+
+-- to view mysql uses 
 EXPLAIN SELECT * FROM address WHERE city = 'Berlin';
 
--- Q12. Trigger: block a lease if end_date is before start_date.
+-- Q11. Trigger: block a lease if end_date is before start_date.
 
 DELIMITER //
 CREATE TRIGGER trg_lease_dates
@@ -58,7 +62,11 @@ BEGIN
 END //
 DELIMITER ;
 
-SHOW TRIGGERS;
+
+-- to test :
+INSERT INTO lease (house_id, tenant_id, monthly_rent, start_date, end_date)
+VALUES (9, 8, 850, '2025-05-01', '2025-01-01');
+
 
 
 
